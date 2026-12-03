@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ASHI Exam">
+  <meta name="theme-color" content="#1f2a44">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <title>ASHI Practice Exam</title>
+</head>
+<body>
+  <main id="app">
+    <section id="screen-code" class="screen" hidden>
+      <h1>ASHI Practice Exam</h1>
+      <form id="code-form">
+        <label for="code-input">Team code</label>
+        <input id="code-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        <p id="code-error" class="error" role="alert"></p>
+        <button type="submit" class="primary">Continue</button>
+      </form>
+    </section>
+
+    <section id="screen-start" class="screen" hidden>
+      <h1 id="exam-title"></h1>
+      <h2>Instructions</h2>
+      <p id="exam-intro"></p>
+      <ul id="exam-bullets"></ul>
+      <label for="name-select">Your name</label>
+      <select id="name-select"><option value="">Choose your name</option></select>
+      <div class="actions">
+        <button id="btn-start" class="primary" disabled>Start the exam</button>
+        <button id="btn-restart" class="quiet" hidden>Start over instead</button>
+      </div>
+      <p id="start-note" class="note"></p>
+      <p id="pending-note" class="error" role="alert"></p>
+    </section>
+
+    <section id="screen-test" class="screen" hidden>
+      <header class="bar">
+        <span id="bar-name"></span>
+        <span id="bar-count"></span>
+        <span id="bar-time"></span>
+        <label class="jump">Part <select id="part-select"></select></label>
+      </header>
+      <h2 id="part-heading"></h2>
+      <ol id="questions" class="questions"></ol>
+      <nav class="pager">
+        <button id="btn-prev" class="quiet">Previous part</button>
+        <button id="btn-next" class="primary">Next part</button>
+      </nav>
+    </section>
+
+    <section id="screen-result" class="screen" hidden>
+      <p id="save-status" class="save" role="status"></p>
+      <button id="btn-retry" class="quiet" hidden>Retry saving</button>
+      <div id="report"></div>
+      <button id="btn-again" class="primary">Start a new attempt</button>
+    </section>
+  </main>
+
+  <dialog id="submit-dialog">
+    <form method="dialog">
+      <h2>Submit your exam?</h2>
+      <p id="unanswered-text"></p>
+      <div id="unanswered-list" class="chips"></div>
+      <div class="actions">
+        <button value="cancel" class="quiet">Keep working</button>
+        <button value="submit" class="primary">Submit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/exam.js"></script>
+</body>
+</html>

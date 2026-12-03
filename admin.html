@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+  <title>ASHI Practice Results</title>
+</head>
+<body>
+  <main id="app" class="wide">
+    <section id="screen-login" class="screen">
+      <h1>ASHI Practice Results</h1>
+      <form id="login-form">
+        <label for="admin-code">Admin passcode</label>
+        <input id="admin-code" type="password" autocomplete="current-password" required>
+        <p id="login-error" class="error" role="alert"></p>
+        <button type="submit" class="primary">Show results</button>
+      </form>
+    </section>
+
+    <section id="screen-results" class="screen" hidden>
+      <div class="titlebar">
+        <h1>ASHI Practice Results</h1>
+        <button id="btn-refresh" class="quiet">Refresh</button>
+      </div>
+      <p id="results-note" class="note"></p>
+      <table class="dash">
+        <thead><tr><th>Name</th><th class="num">Attempts</th><th class="num">Latest</th><th class="num">Best</th><th>Trend</th><th>Weakest section</th></tr></thead>
+        <tbody id="dash-body"></tbody>
+      </table>
+    </section>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

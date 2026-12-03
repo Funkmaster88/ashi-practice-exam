@@ -1,0 +1,5 @@
+*.pdf
+questions.csv
+tools/out/
+__pycache__/
+.superpowers/
